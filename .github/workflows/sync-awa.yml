@@ -17,7 +17,7 @@ jobs:
 
       - name: Download upstream rule
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list" -o /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          curl -fsSL --retry 3 --retry-delay 5 -H "Accept: application/vnd.github.raw+json" -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/TG-Twilight/AWAvenue-Ads-Rule/contents/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list?ref=main" -o /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           test -s /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           grep -q '^#Title: AWAvenue Ads Rule' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           grep -q '^DOMAIN,' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
