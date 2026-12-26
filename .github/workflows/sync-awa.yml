@@ -1,0 +1,36 @@
+name: Sync AWAvenue Ads Rule
+
+on:
+  schedule:
+    # 22:17 UTC = 06:17 Beijing time, daily
+    - cron: "17 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download upstream rule
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list" -o /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          test -s /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          grep -q '^#Title: AWAvenue Ads Rule' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          grep -q '^DOMAIN,' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list Surge/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Surge/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          git commit -m "Sync AWAvenue Ads Rule"
+          git push
