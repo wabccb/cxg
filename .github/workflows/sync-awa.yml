@@ -21,6 +21,7 @@ jobs:
           test -s /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           grep -q '^#Title: AWAvenue Ads Rule' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           grep -q '^DOMAIN,' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
+          sed -i 's/^DOMAIN,/DOMAIN-SUFFIX,/' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list
           mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET.list Surge/AWAvenue-Ads-Rule-Surge-RULE-SET.list
 
       - name: Commit if changed
