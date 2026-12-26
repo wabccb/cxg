@@ -4,10 +4,9 @@
 
 ## 目录
 
-- `Surge/` — Surge 规则集
-- `QuantumultX/` — Quantumult X 资源（暂空）
+- `Misc/` — 规则等资源文件
 
-## Surge/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+## Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
 
 广告拦截规则集，来源为上游项目 [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 的 Surge RULE-SET Only.Ads 版本。
 
@@ -17,13 +16,13 @@
 引用链接：
 
 ```
-https://raw.githubusercontent.com/wabccb/cxg/main/Surge/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+https://raw.githubusercontent.com/wabccb/cxg/main/Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
 ```
 
 Surge 配置示例：
 
 ```
-RULE-SET,https://raw.githubusercontent.com/wabccb/cxg/main/Surge/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list,REJECT-NO-DROP,pre-matching,extended-matching
+RULE-SET,https://raw.githubusercontent.com/wabccb/cxg/main/Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list,REJECT-NO-DROP,pre-matching,extended-matching
 ```
 
 ## 许可
