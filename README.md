@@ -5,7 +5,7 @@
 ## 目录
 
 - `Surge/` — Surge 规则集
-- `QX/` — Quantumult X 资源（暂空）
+- `QuantumultX/` — Quantumult X 资源（暂空）
 
 ## Surge/AWAvenue-Ads-Rule-Surge-RULE-SET.list
 
