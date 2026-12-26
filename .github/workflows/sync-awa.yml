@@ -22,11 +22,12 @@ jobs:
           grep -q '^#Title: AWAvenue Ads Rule' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
           grep -q '^DOMAIN,' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
           sed -i 's/^DOMAIN,/DOMAIN-SUFFIX,/' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
-          mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list Surge/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+          mkdir -p Misc
+          mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
 
       - name: Commit if changed
         run: |
-          git add Surge/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+          git add Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
