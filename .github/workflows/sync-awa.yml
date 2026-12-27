@@ -1,10 +1,7 @@
 name: Sync AWAvenue Ads Rule
 
 on:
-  schedule:
-    # 22:00 UTC = 06:00 Beijing time, daily
-    - cron: "0 22 * * *"
-  workflow_dispatch:
+ workflow_dispatch:
 
 permissions:
   contents: write
