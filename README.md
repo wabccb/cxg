@@ -4,15 +4,9 @@
 
 ## 目录
 
-- `Misc/` — 规则等资源文件
-
 ## Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
 
 广告拦截规则集，来源为上游项目 [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) 的 Surge RULE-SET Only.Ads 版本。
-
-- 通过 GitHub Actions 手动同步上游最新版
-- 同步时做一处修改：将行首的 `DOMAIN,` 全部改写为 `DOMAIN-SUFFIX,`，以覆盖子域名；其余内容与上游一致，文件头保留上游的标题、版本与主页信息
-
 
 ## 许可
 
