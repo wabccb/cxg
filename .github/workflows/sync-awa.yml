@@ -1,7 +1,7 @@
 name: Sync AWAvenue Ads Rule
 
 on:
- workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,8 +19,50 @@ jobs:
           grep -q '^#Title: AWAvenue Ads Rule' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
           grep -q '^DOMAIN,' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
           sed -i 's/^DOMAIN,/DOMAIN-SUFFIX,/' /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
-          mkdir -p Misc
-          mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+          python3 - /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list <<'PYEOF'
+          import sys
+          new_path, old_path = sys.argv[1], sys.argv[2]
+          new = open(new_path).read().splitlines()
+          try:
+              old_raw = open(old_path).read().splitlines()
+          except FileNotFoundError:
+              old_raw = []
+          # strip previous diff block from old
+          old, skip = [], False
+          for line in old_raw:
+              if line.startswith('# --- 本次同步增删'):
+                  skip = True
+              if not skip:
+                  old.append(line)
+              if line.startswith('# --- 增删结束'):
+                  skip = False
+          if [l for l in old if l.strip()] == [l for l in new if l.strip()]:
+              open('/tmp/awa-unchanged','w').write('1')
+              print('unchanged')
+              sys.exit(0)
+          def rules(lines):
+              return [l for l in lines if l.strip() and not l.startswith('#')]
+          old_rules, new_rules = rules(old), rules(new)
+          added = [l for l in new_rules if l not in set(old_rules)]
+          deleted = [l for l in old_rules if l not in set(new_rules)]
+          block = [f'# --- 本次同步增删（新增 {len(added)} 条，删除 {len(deleted)} 条）---']
+          block += [f'# + {l}' for l in added]
+          block += [f'# - {l}' for l in deleted]
+          block += ['# --- 增删结束 ---']
+          # insert after upstream comment header
+          i = 0
+          while i < len(new) and (new[i].startswith('#') or not new[i].strip()):
+              i += 1
+          out = new[:i] + block + new[i:]
+          open(new_path, 'w').write('\n'.join(out) + '\n')
+          print(f'added {len(added)} deleted {len(deleted)}')
+          PYEOF
+          if [ -f /tmp/awa-unchanged ]; then
+            echo "No changes, keep existing file"
+          else
+            mkdir -p Misc
+            mv /tmp/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list Misc/AWAvenue-Ads-Rule-Surge-RULE-SET-Only.Ads.list
+          fi
 
       - name: Commit if changed
         run: |
