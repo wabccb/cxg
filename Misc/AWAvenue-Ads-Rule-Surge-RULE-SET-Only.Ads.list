@@ -9,6 +9,30 @@
 #License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
 
 
+# --- 本次同步增删（新增 18 条，删除 4 条）---
+# + DOMAIN-SUFFIX,analytics.us.tiktok.com
+# + DOMAIN-SUFFIX,bdlog.tanx.com
+# + DOMAIN-SUFFIX,bootrealtime.uve.weibo.com
+# + DOMAIN-SUFFIX,brandvideo.biz.weibo.com
+# + DOMAIN-SUFFIX,cheka.biz.weibo.com
+# + DOMAIN-SUFFIX,im-x.jd.com
+# + DOMAIN-SUFFIX,kadmimage.biz.weibo.com
+# + DOMAIN-SUFFIX,preload-click.uve.weibo.com
+# + DOMAIN-SUFFIX,preload-impression.uve.weibo.com
+# + DOMAIN-SUFFIX,sdkaction.biz.weibo.com
+# + DOMAIN-SUFFIX,sdkclick.biz.weibo.com
+# + DOMAIN-SUFFIX,sdkclick.uve.weibo.com
+# + DOMAIN-SUFFIX,sdkmonitor.biz.weibo.com
+# + DOMAIN-SUFFIX,sh.jd.com
+# + DOMAIN-SUFFIX,sugar.zhihu.com
+# + DOMAIN-SUFFIX,vs.biz.weibo.com
+# + DOMAIN-SUFFIX,wbapp.mobile.sina.cn
+# + DOMAIN-SUFFIX,wbapp.uve.weibo.com
+# - DOMAIN-SUFFIX,ads.google.cn
+# - DOMAIN-SUFFIX,adsense.google.cn
+# - DOMAIN-SUFFIX,biz.weibo.com
+# - DOMAIN-SUFFIX,gemini.yahoo.com
+# --- 增删结束 ---
 IP-CIDR,111.20.26.186/32,no-resolve
 IP-CIDR,112.84.130.73/32,no-resolve
 IP-CIDR,116.142.251.100/32,no-resolve
