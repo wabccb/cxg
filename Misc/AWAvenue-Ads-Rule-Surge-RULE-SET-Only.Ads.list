@@ -1,37 +1,17 @@
 #Title: AWAvenue Ads Rule (Only.Ads)
 #--------------------------------------
-#Total lines: 698
+#Total lines: 700
 #Version: 1.8.0-release
-#Update time: 2026-12-29 02:52:01 UTC+8
-#Update content: 新增拦截京x、淘x广告监测与隐私上报域名
+#Update time: 2026-12-30 22:03:39 UTC+8
+#Update content: 细分拦截极光广告sdk域名
 
 #Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
 
 
-# --- 本次同步增删（新增 18 条，删除 4 条）---
-# + DOMAIN-SUFFIX,analytics.us.tiktok.com
-# + DOMAIN-SUFFIX,bdlog.tanx.com
-# + DOMAIN-SUFFIX,bootrealtime.uve.weibo.com
-# + DOMAIN-SUFFIX,brandvideo.biz.weibo.com
-# + DOMAIN-SUFFIX,cheka.biz.weibo.com
-# + DOMAIN-SUFFIX,im-x.jd.com
-# + DOMAIN-SUFFIX,kadmimage.biz.weibo.com
-# + DOMAIN-SUFFIX,preload-click.uve.weibo.com
-# + DOMAIN-SUFFIX,preload-impression.uve.weibo.com
-# + DOMAIN-SUFFIX,sdkaction.biz.weibo.com
-# + DOMAIN-SUFFIX,sdkclick.biz.weibo.com
-# + DOMAIN-SUFFIX,sdkclick.uve.weibo.com
-# + DOMAIN-SUFFIX,sdkmonitor.biz.weibo.com
-# + DOMAIN-SUFFIX,sh.jd.com
-# + DOMAIN-SUFFIX,sugar.zhihu.com
-# + DOMAIN-SUFFIX,vs.biz.weibo.com
-# + DOMAIN-SUFFIX,wbapp.mobile.sina.cn
-# + DOMAIN-SUFFIX,wbapp.uve.weibo.com
-# - DOMAIN-SUFFIX,ads.google.cn
-# - DOMAIN-SUFFIX,adsense.google.cn
-# - DOMAIN-SUFFIX,biz.weibo.com
-# - DOMAIN-SUFFIX,gemini.yahoo.com
+# --- 本次同步增删（新增 2 条，删除 0 条）---
+# + DOMAIN-SUFFIX,ssp-sdk-api.jiguang.cn
+# + DOMAIN-SUFFIX,ssp-sdk-status.jiguang.cn
 # --- 增删结束 ---
 IP-CIDR,111.20.26.186/32,no-resolve
 IP-CIDR,112.84.130.73/32,no-resolve
@@ -597,6 +577,8 @@ DOMAIN-SUFFIX,smad.ms.zhangyue.net
 DOMAIN-SUFFIX,smartad.10010.com
 DOMAIN-SUFFIX,sms.ads.oppomobile.com
 DOMAIN-SUFFIX,ssapi.anythinktech.com
+DOMAIN-SUFFIX,ssp-sdk-api.jiguang.cn
+DOMAIN-SUFFIX,ssp-sdk-status.jiguang.cn
 DOMAIN-SUFFIX,ssp.cloooud.com
 DOMAIN-SUFFIX,static-s.iqiyi.com
 DOMAIN-SUFFIX,static.ads-twitter.com
